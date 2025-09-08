@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jurnal Harian OJL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--gray);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        nav {
+            background: var(--primary);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .page {
+            display: none;
+            padding: 20px;
+            min-height: 500px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: var(--light);
+            color: var(--dark);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .badge-success {
+            background: #e8f5e9;
+            color: var(--success);
+        }
+        
+        .badge-warning {
+            background: #fff8e1;
+            color: var(--warning);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .login-header h2 {
+            color: var(--secondary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .stat-card p {
+            color: var(--gray);
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid var(--success);
+        }
+        
+        .alert-danger {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-header">
+            <i class="fas fa-book-open"></i>
+            <h2>Jurnal Harian OJL</h2>
+            <p>Sistem Pendigitalan Hebat</p>
+        </div>
+        
+        <div id="loginAlert" class="alert alert-danger hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="alertMessage"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Masukkan username">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan password">
+        </div>
+        
+        <button class="btn btn-primary" style="width: 100%;" onclick="login()">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+        </button>
+        
+        <p style="text-align: center; margin-top: 20px;">
+            Belum punya akun? <a href="#" onclick="showRegister()">Daftar di sini</a>
+        </p>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="login-container hidden">
+        <div class="login-header">
+            <i class="fas fa-user-plus"></i>
+            <h2>Pendaftaran Akun</h2>
+            <p>Buat akun baru untuk mengakses jurnal</p>
+        </div>
+        
+        <div id="registerAlert" class="alert alert-danger hidden">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="registerAlertMessage"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="regUsername">Username</label>
+            <input type="text" id="regUsername" placeholder="Buat username">
+        </div>
+        
+        <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Buat password">
+        </div>
+        
+        <div class="form-group">
+            <label for="regNama">Nama Lengkap</label>
+            <input type="text" id="regNama" placeholder="Masukkan nama lengkap">
+        </div>
+        
+        <div class="form-group">
+            <label for="regRole">Jenis Pengguna</label>
+            <select id="regRole">
+                <option value="guru">Guru</option>
+                <option value="kepala_sekolah">Kepala Sekolah</option>
+            </select>
+        </div>
+        
+        <button class="btn btn-success" style="width: 100%;" onclick="register()">
+            <i class="fas fa-user-plus"></i> Daftar
+        </button>
+        
+        <p style="text-align: center; margin-top: 20px;">
+            Sudah punya akun? <a href="#" onclick="showLogin()">Masuk di sini</a>
+        </p>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="container hidden">
+        <header>
+            <div class="logo">
+                <i class="fas fa-book"></i>
+                <h1>Jurnal Harian OJL</h1>
+            </div>
+            <div class="user-info">
+                <span id="userDisplay">Selamat datang, Pengguna!</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </header>
+        
+        <nav>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="dashboardPage">Dashboard</a>
+                <a href="#" class="nav-link" data-page="jurnalPage">Daftar Jurnal</a>
+                <a href="#" class="nav-link" data-page="jurnalSayaPage">Jurnal Saya</a>
+                <a href="#" class="nav-link" data-page="tambahJurnalPage">Tambah Jurnal</a>
+                <a href="#" class="nav-link" data-page="laporanPage">Laporan</a>
+            </div>
+        </nav>
+        
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page active">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Dashboard</h2>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3 id="totalJurnal">0</h3>
+                        <p>Total Jurnal</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-user"></i>
+                        <h3 id="jurnalSaya">0</h3>
+                        <p>Jurnal Saya</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 id="jurnalFinal">0</h3>
+                        <p>Jurnal Final</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-edit"></i>
+                        <h3 id="jurnalDraft">0</h3>
+                        <p>Jurnal Draft</p>
+                    </div>
+                </div>
+                
+                <h3>Jurnal Terbaru</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Kegiatan</th>
+                            <th>Pembuat</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentJournals">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Daftar Jurnal Page -->
+        <div id="jurnalPage" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Daftar Semua Jurnal</h2>
+                    <button class="btn btn-primary" onclick="navigateTo('tambahJurnalPage')">
+                        <i class="fas fa-plus"></i> Tambah Jurnal
+                    </button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jenis Kegiatan</th>
+                            <th>Catatan Penting</th>
+                            <th>Pembuat</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allJournals">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Jurnal Saya Page -->
+        <div id="jurnalSayaPage" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Jurnal Saya</h2>
+                    <button class="btn btn-primary" onclick="navigateTo('tambahJurnalPage')">
+                        <i class="fas fa-plus"></i> Tambah Jurnal
+                    </button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jenis Kegiatan</th>
+                            <th>Catatan Penting</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myJournals">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Tambah Jurnal Page -->
+        <div id="tambahJurnalPage" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Tambah Jurnal Baru</h2>
+                </div>
+                
+                <div id="formAlert" class="alert alert-danger hidden">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="formAlertMessage"></span>
+                </div>
+                
+                <form id="jurnalForm">
+                    <div class="form-group">
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="kegiatan">Jenis Kegiatan</label>
+                        <textarea id="kegiatan" placeholder="Deskripsikan kegiatan yang dilakukan" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="catatan">Catatan Penting</label>
+                        <textarea id="catatan" placeholder="Tambahkan catatan penting (opsional)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="draft">Draft</option>
+                            <option value="final">Final</option>
+                        </select>
+                    </div>
+                    
+                    <input type="hidden" id="editId" value="">
+                    
+                    <button type="button" class="btn btn-success" onclick="saveJurnal()">
+                        <i class="fas fa-save"></i> Simpan Jurnal
+                    </button>
+                    
+                    <button type="button" class="btn btn-secondary" onclick="navigateTo('jurnalSayaPage')">
+                        <i class="fas fa-times"></i> Batal
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Laporan Page -->
+        <div id="laporanPage" class="page">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Generate Laporan</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="startDate">Tanggal Mulai</label>
+                    <input type="date" id="startDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="endDate">Tanggal Selesai</label>
+                    <input type="date" id="endDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reportType">Jenis Laporan</label>
+                    <select id="reportType">
+                        <option value="pdf">PDF</option>
+                        <option value="word">Word</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" onclick="generateReport()">
+                    <i class="fas fa-download"></i> Generate Laporan
+                </button>
+                
+                <div id="reportPreview" class="card" style="margin-top: 30px; display: none;">
+                    <div class="card-header">
+                        <h3>Pratinjau Laporan</h3>
+                    </div>
+                    <div id="reportContent">
+                        <!-- Report content will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let users = JSON.parse(localStorage.getItem('ojl_users')) || [];
+        let journals = JSON.parse(localStorage.getItem('ojl_journals')) || [];
+        let currentUser = null;
+
+        // Initialize the application
+        function init() {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('ojl_currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                showLogin();
+            }
+            
+            // Setup navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    navigateTo(pageId);
+                });
+            });
+        }
+
+        // Show login page
+        function showLogin() {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        // Show register page
+        function showRegister() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        // Show main application
+        function showMainApp() {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('registerPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            // Update user display
+            document.getElementById('userDisplay').textContent = `Selamat datang, ${currentUser.nama_lengkap}!`;
+            
+            // Load data
+            loadDashboard();
+            loadAllJournals();
+            loadMyJournals();
+        }
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showAlert('loginAlert', 'Username dan password harus diisi');
+                return;
+            }
+            
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('ojl_currentUser', JSON.stringify(user));
+                showMainApp();
+            } else {
+                showAlert('loginAlert', 'Username atau password salah');
+            }
+        }
+
+        // Register function
+        function register() {
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const nama = document.getElementById('regNama').value;
+            const role = document.getElementById('regRole').value;
+            
+            if (!username || !password || !nama) {
+                showAlert('registerAlert', 'Semua field harus diisi');
+                return;
+            }
+            
+            if (users.some(u => u.username === username)) {
+                showAlert('registerAlert', 'Username sudah digunakan');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                username,
+                password,
+                nama_lengkap: nama,
+                role
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('ojl_users', JSON.stringify(users));
+            
+            showAlert('registerAlert', 'Pendaftaran berhasil! Silakan login', 'success');
+            setTimeout(() => {
+                showLogin();
+            }, 1500);
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('ojl_currentUser');
+            showLogin();
+        }
+
+        // Navigate to page
+        function navigateTo(pageId) {
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Show the selected page
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Load data if needed
+            if (pageId === 'dashboardPage') loadDashboard();
+            if (pageId === 'jurnalPage') loadAllJournals();
+            if (pageId === 'jurnalSayaPage') loadMyJournals();
+            if (pageId === 'tambahJurnalPage') resetForm();
+        }
+
+        // Load dashboard data
+        function loadDashboard() {
+            const totalJurnal = journals.length;
+            const jurnalSaya = journals.filter(j => j.user_id === currentUser.id).length;
+            const jurnalFinal = journals.filter(j => j.status === 'final').length;
+            const jurnalDraft = journals.filter(j => j.status === 'draft').length;
+            
+            document.getElementById('totalJurnal').textContent = totalJurnal;
+            document.getElementById('jurnalSaya').textContent = jurnalSaya;
+            document.getElementById('jurnalFinal').textContent = jurnalFinal;
+            document.getElementById('jurnalDraft').textContent = jurnalDraft;
+            
+            // Show recent journals
+            const recentJournals = journals.slice(0, 5);
+            const tbody = document.getElementById('recentJournals');
+            tbody.innerHTML = '';
+            
+            recentJournals.forEach(journal => {
+                const user = users.find(u => u.id === journal.user_id);
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${formatDate(journal.tanggal)}</td>
+                    <td>${journal.kegiatan.substring(0, 50)}${journal.kegiatan.length > 50 ? '...' : ''}</td>
+                    <td>${user ? user.nama_lengkap : 'Unknown'}</td>
+                    <td><span class="badge ${journal.status === 'final' ? 'badge-success' : 'badge-warning'}">${journal.status === 'final' ? 'Final' : 'Draft'}</span></td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load all journals
+        function loadAllJournals() {
+            const tbody = document.getElementById('allJournals');
+            tbody.innerHTML = '';
+            
+            journals.forEach(journal => {
+                const user = users.find(u => u.id === journal.user_id);
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${formatDate(journal.tanggal)}</td>
+                    <td>${journal.kegiatan.substring(0, 50)}${journal.kegiatan.length > 50 ? '...' : ''}</td>
+                    <td>${journal.catatan ? journal.catatan.substring(0, 30) + (journal.catatan.length > 30 ? '...' : '') : '-'}</td>
+                    <td>${user ? user.nama_lengkap : 'Unknown'}</td>
+                    <td><span class="badge ${journal.status === 'final' ? 'badge-success' : 'badge-warning'}">${journal.status === 'final' ? 'Final' : 'Draft'}</span></td>
+                    <td class="action-buttons">
+                        <button class="action-btn btn-primary" onclick="viewJournal(${journal.id})"><i class="fas fa-eye"></i></button>
+                        ${journal.user_id === currentUser.id ? `
+                            <button class="action-btn btn-warning" onclick="editJournal(${journal.id})"><i class="fas fa-edit"></i></button>
+                            <button class="action-btn btn-danger" onclick="deleteJournal(${journal.id})"><i class="fas fa-trash"></i></button>
+                        ` : ''}
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Load my journals
+        function loadMyJournals() {
+            const myJournals = journals.filter(j => j.user_id === currentUser.id);
+            const tbody = document.getElementById('myJournals');
+            tbody.innerHTML = '';
+            
+            myJournals.forEach(journal => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${formatDate(journal.tanggal)}</td>
+                    <td>${journal.kegiatan.substring(0, 50)}${journal.kegiatan.length > 50 ? '...' : ''}</td>
+                    <td>${journal.catatan ? journal.catatan.substring(0, 30) + (journal.catatan.length > 30 ? '...' : '') : '-'}</td>
+                    <td><span class="badge ${journal.status === 'final' ? 'badge-success' : 'badge-warning'}">${journal.status === 'final' ? 'Final' : 'Draft'}</span></td>
+                    <td class="action-buttons">
+                        <button class="action-btn btn-primary" onclick="viewJournal(${journal.id})"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn btn-warning" onclick="editJournal(${journal.id})"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn btn-danger" onclick="deleteJournal(${journal.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Save journal
+        function saveJurnal() {
+            const tanggal = document.getElementById('tanggal').value;
+            const kegiatan = document.getElementById('kegiatan').value;
+            const catatan = document.getElementById('catatan').value;
+            const status = document.getElementById('status').value;
+            const editId = document.getElementById('editId').value;
+            
+            if (!tanggal || !kegiatan) {
+                showAlert('formAlert', 'Tanggal dan kegiatan harus diisi');
+                return;
+            }
+            
+            if (editId) {
+                // Edit existing journal
+                const index = journals.findIndex(j => j.id == editId);
+                if (index !== -1) {
+                    journals[index] = {
+                        ...journals[index],
+                        tanggal,
+                        kegiatan,
+                        catatan,
+                        status
+                    };
+                }
+            } else {
+                // Add new journal
+                const newJournal = {
+                    id: Date.now(),
+                    user_id: currentUser.id,
+                    tanggal,
+                    kegiatan,
+                    catatan,
+                    status,
+                    created_at: new Date().toISOString()
+                };
+                
+                journals.push(newJournal);
+            }
+            
+            localStorage.setItem('ojl_journals', JSON.stringify(journals));
+            
+            showAlert('formAlert', 'Jurnal berhasil disimpan', 'success');
+            setTimeout(() => {
+                navigateTo('jurnalSayaPage');
+            }, 1500);
+        }
+
+        // Edit journal
+        function editJournal(id) {
+            const journal = journals.find(j => j.id === id);
+            
+            if (journal) {
+                document.getElementById('editId').value = journal.id;
+                document.getElementById('tanggal').value = journal.tanggal;
+                document.getElementById('kegiatan').value = journal.kegiatan;
+                document.getElementById('catatan').value = journal.catatan || '';
+                document.getElementById('status').value = journal.status;
+                
+                navigateTo('tambahJurnalPage');
+            }
+        }
+
+        // View journal
+        function viewJournal(id) {
+            const journal = journals.find(j => j.id === id);
+            
+            if (journal) {
+                alert(`Detail Jurnal:\n\nTanggal: ${formatDate(journal.tanggal)}\nKegiatan: ${journal.kegiatan}\nCatatan: ${journal.catatan || 'Tidak ada'}\nStatus: ${journal.status === 'final' ? 'Final' : 'Draft'}`);
+            }
+        }
+
+        // Delete journal
+        function deleteJournal(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus jurnal ini?')) {
+                journals = journals.filter(j => j.id !== id);
+                localStorage.setItem('ojl_journals', JSON.stringify(journals));
+                
+                loadAllJournals();
+                loadMyJournals();
+                loadDashboard();
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('editId').value = '';
+            document.getElementById('jurnalForm').reset();
+            document.getElementById('formAlert').classList.add('hidden');
+        }
+
+        // Generate report
+        function generateReport() {
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const reportType = document.getElementById('reportType').value;
+            
+            let filteredJournals = journals;
+            
+            if (startDate) {
+                filteredJournals = filteredJournals.filter(j => j.tanggal >= startDate);
+            }
+            
+            if (endDate) {
+                filteredJournals = filteredJournals.filter(j => j.tanggal <= endDate);
+            }
+            
+            // For demo purposes, we'll just show a preview
+            const reportContent = document.getElementById('reportContent');
+            reportContent.innerHTML = `
+                <h3>Laporan Jurnal Harian</h3>
+                <p>Periode: ${startDate ? formatDate(startDate) : 'Semua'} - ${endDate ? formatDate(endDate) : 'Semua'}</p>
+                <p>Dibuat pada: ${new Date().toLocaleDateString('id-ID')}</p>
+                <hr>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Kegiatan</th>
+                            <th>Pembuat</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filteredJournals.map(journal => {
+                            const user = users.find(u => u.id === journal.user_id);
+                            return `
+                                <tr>
+                                    <td>${formatDate(journal.tanggal)}</td>
+                                    <td>${journal.kegiatan}</td>
+                                    <td>${user ? user.nama_lengkap : 'Unknown'}</td>
+                                    <td>${journal.status === 'final' ? 'Final' : 'Draft'}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            
+            document.getElementById('reportPreview').style.display = 'block';
+            
+            alert(`Laporan ${reportType.toUpperCase()} akan didownload. Dalam aplikasi nyata, ini akan memicu download.`);
+        }
+
+        // Show alert
+        function showAlert(alertId, message, type = 'danger') {
+            const alert = document.getElementById(alertId);
+            const messageSpan = alert.querySelector('span');
+            
+            messageSpan.textContent = message;
+            alert.classList.remove('hidden', 'alert-success', 'alert-danger');
+            alert.classList.add(type === 'success' ? 'alert-success' : 'alert-danger');
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        // Initialize the app when page loads
+        window.onload = init;
+    </script>
+</body>
+</html>
